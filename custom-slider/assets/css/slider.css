@@ -1,0 +1,368 @@
+/* Базовые стили слайдера */
+
+:root {
+    --zoom: 1;
+}
+
+a:visited {
+    color: #fff !important;
+}
+
+.elementor-advanced-slider {
+    width: 100%;
+    /* height: 500px; */
+    position: relative;
+    color: #fff;
+}
+
+.elementor-advanced-slider .container-fluid {
+    max-width: 1578px;
+    width: 100%;
+}
+
+.elementor-advanced-slider .swiper {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+
+.elementor-advanced-slider .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* background-position: 100% center; */
+    background-position: 0 center;
+    background-size: 105% 100%;
+    min-height: 100vh;
+    background-repeat: no-repeat;
+}
+
+.elementor-advanced-slider .swiper-slide-active {
+    animation-name: bg;
+    animation: bg 4s forwards;
+    animation-delay: 0.5s;
+}
+
+/* Контент слайда - МИНИМАЛЬНЫЕ стили */
+.slide-content {
+    /* Только базовые стили для структуры */
+    max-width: 600px;
+    text-align: center;
+}
+
+/* Навигация */
+
+.elementor-advanced-slider .swiper-pagination-bullet {
+    opacity: 1;
+    border: 1px solid white;
+    width: 9.3% !important;
+    height: 6px !important;
+    border-radius: 9.5px !important;
+    transition: 0.3s;
+}
+
+.elementor-advanced-slider .swiper-pagination-bullet:hover,
+.elementor-advanced-slider .swiper-pagination-bullet-active {
+    background: #fff;
+}
+
+.elementor-advanced-slider .swiper-button-next,
+.elementor-advanced-slider .swiper-button-prev {
+    color: #fff;
+}
+
+.slide-title h1,
+.slide-title h2{
+    font-size: 2rem;
+    line-height: 1.25;
+    font-weight: 600;
+    margin: 2.5rem 0 2rem;
+}
+
+.slide-title h1 .text_color,
+.slide-title h2 .text_color { 
+    font-size: calc(28px + (48 - 28) * (calc(100vw / var(--zoom)) - 360px) / (1920 - 360));
+    padding-bottom: 1.3rem;
+    line-height: 1.16;
+    display: inline-block;
+    color: #304fe8;
+}
+
+.slide-list {
+    font-size: 1.25rem;
+    border-bottom: 1px solid #4b5360;
+    display: inline-block;
+}
+
+.slide-list li {
+    position: relative;
+    padding-left: 2.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.slide-list ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    margin-bottom: 2.5rem;
+}
+
+.slide-list li::after {
+    content: "";
+    position: absolute;
+    background-image: url(../images/el.png);
+    background-repeat: no-repeat;
+    top: 50%;
+    left: 0;
+    transform: translate(-37%, -47%);
+    border-radius: 50%;
+    width: 6.25rem;
+    height: 6.25rem;
+    background-size: contain;
+    z-index: 10;
+}
+
+.button-block {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.button-note {
+    color: #8d91a3;
+    width: 17rem;
+}
+
+.order-button {
+    display: block;
+    position: relative;
+    transition: all 0.3s ease;
+    text-align: center;
+    line-height: 1.2;
+    cursor: pointer;
+    padding: 0;
+    align-items: center;
+    border: none;
+    -webkit-box-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    width: max-content;
+    background: #153bf1;
+    box-shadow: none;
+    border-radius: 7px;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+.order-button:focus,
+.order-button:focus-visible,
+.order-button:hover {
+    transform: scale(1.1); 
+    box-shadow: none;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+.order-button span {
+    overflow: hidden;
+    display: block;
+    padding: 1.25rem 2rem;
+    min-width: 160px;
+    position: relative;
+}
+
+.order-button span::before {
+    content: "";
+    width: 20px;
+    height: 100%;
+    background: #fff;
+    -webkit-animation-delay: .05s;
+    animation-delay: .05s;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    -webkit-animation-timing-function: ease-in-out;
+    animation-timing-function: ease-in-out;
+    -webkit-transition: all .1s;
+    -o-transition: all .1s;
+    transition: all .1s;
+    -webkit-animation-name: slideme;
+    animation-name: slideme;
+    -webkit-animation-duration: 3s;
+    animation-duration: 2s;
+    -webkit-animation-iteration-count: infinite;
+    animation-iteration-count: infinite;
+    -webkit-transform: skew(-45deg);
+    -ms-transform: skew(-45deg);
+    transform: skew(-45deg);
+}
+
+@keyframes slideme {
+    0%{left:-30px;margin-left:0;}
+    30%{left:110%;margin-left:80px;}
+    100%{left:110%;margin-left:80px;}
+}
+
+@keyframes bg {
+  0% {
+    background-position: 0 center;
+    /* background-size: 105%; */
+  }
+
+  100% {
+    background-position: 50% center;
+    /* background-size: 100%; */
+  }
+}
+
+
+/* Адаптивность */
+
+@media (min-width: 1400px) {
+    .container-fluid {
+        max-width: 1578px;
+        padding: 0 6rem;
+    }
+}
+
+@media (min-width: 1181px) {
+    .container-fluid {
+        padding: 0 5rem;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    .container-fluid {
+        padding: 0 3rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .container-fluid {
+        padding: 0 2.5rem;
+    }
+    .col-md-7 {
+        -ms-flex: 0 0 58.333333%;
+        flex: 0 0 58.333333%;
+        max-width: 58.333333%;
+    }
+}
+
+@media (min-width: 500px) {
+    .container-fluid {
+        padding: 0 2rem;
+    }
+}
+
+@media (min-width: 360px) {
+    .container-fluid {
+        padding: 0 1.5rem;
+    }
+}
+
+
+@media screen and (max-width: 1365px) {
+    .slide-list {
+        font-size: 1.125rem;
+    }
+    .button-note {
+        color: #fff;
+    }
+}
+
+@media (min-width: 320px) {
+    .container-fluid {
+        padding: 0 1rem;
+    }
+}
+
+/* Screen */
+
+@media screen and (max-width: 1279px) {
+    .elementor-advanced-slider .swiper-slide {
+        background-size: cover;
+    }
+}
+
+@media screen and (max-width: 1149px) {
+    .slide-list {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    .elementor-advanced-slider .swiper-slide {
+        min-height: 71vh;
+    }
+    .slide-title h1,
+    .slide-title h2 {
+        font-size: 1.9rem;
+        line-height: 1.25;
+    }
+    .elementor-advanced-slider .button-block {
+        align-items: flex-start;
+        gap: 0.8rem;
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 499px) {
+  .slide-title h1,
+  .slide-title h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+  .elementor-advanced-slider .swiper-button-prev,
+  .elementor-advanced-slider .swiper-button-next {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 374px) {
+    .slide-list {
+        font-size: 0.9rem;
+    }
+    .slide-title h1 .text_color,
+    .slide-title h2 .text_color {
+        padding-bottom: 0.6rem;
+    }
+}
+
+/* @media (max-width: 768px) {
+    .elementor-advanced-slider {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .elementor-advanced-slider {
+        height: 300px;
+    }
+} */
+
+
+
+
+.slider-cf7-popup {
+    background-color: var(--color-popup-bg);
+    max-width: 360px;
+    padding: var(--spacing-lg);
+    color: var(--color-popup-text);
+    margin: 0 auto;
+    border-radius: 10px;
+    position: relative;
+}
+
+.slider-cf7-form .wpcf7-form {
+    margin: 0;
+}
